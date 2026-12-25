@@ -4,7 +4,10 @@
   <meta charset="utf-8" />
   <title>Каталог принтеров (PostgreSQL)</title>
   <style>
-    body { font-family: system-ui, sans-serif; margin: 20px; }
+    body { font-family: system-ui, sans-serif; margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+    site-header, header.site-header { background: #1f2937; color: #fff; padding: 14px 20px; border-bottom: 1px solid #111827; }
+    header.site-header h1 { margin: 0; font-size: 1.35rem; font-weight: 600; }
+    main.content { flex: 1; padding: 20px; }
     .tabs button { padding: 8px 14px; margin-right: 6px; cursor: pointer; }
     .panel { display: none; margin-top: 16px; }
     .panel.active { display: block; }
@@ -12,62 +15,74 @@
     th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; }
     tr.selected { background: #dceeff; }
     .row { margin: 8px 0; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    footer.site-footer { background: #f3f4f6; color: #374151; padding: 14px 20px; border-top: 1px solid #d1d5db; font-size: 0.9rem; }
+    footer.site-footer .contacts { display: flex; gap: 18px; flex-wrap: wrap; }
   </style>
 </head>
 <body>
-  <div class="tabs">
-    <button data-tab="input">Ввод данных</button>
-    <button data-tab="all">Вывод всех</button>
-    <button data-tab="search">Поиск</button>
-    <button data-tab="lookup">Справочник</button>
-  </div>
+  <header class="site-header">
+    <h1>Каталог принтеров</h1>
+  </header>
 
-  <section id="tab-input" class="panel active">
-    <div class="row"><label>Модель: <input id="in-model" /></label></div>
-    <div class="row"><label>Бренд: <select id="in-brand"></select></label></div>
-    <div class="row"><label>Тип: <select id="in-type"></select></label></div>
-    <div class="row"><label>Состояние: <select id="in-status"></select></label></div>
-    <div class="row"><label>Место размещения: <select id="in-location"></select></label></div>
-    <div class="row"><label>Цена: <input id="in-price" /></label></div>
-    <div class="row"><label>Год выпуска: <input id="in-year" /></label></div>
-    <button id="btn-add">Добавить принтер</button>
-  </section>
-
-  <section id="tab-all" class="panel">
-    <button id="btn-delete-printer">Удалить выбранный</button>
-    <table id="grid-all"></table>
-  </section>
-
-  <section id="tab-search" class="panel">
-    <div class="row">
-      <input id="s-model" placeholder="Модель..." />
-      <input id="s-brand" placeholder="Бренд..." />
-      <input id="s-type" placeholder="Тип..." />
-      <input id="s-status" placeholder="Состояние..." />
-      <input id="s-location" placeholder="Размещение..." />
-      <input id="s-min-price" placeholder="Цена от..." />
-      <input id="s-max-price" placeholder="Цена до..." />
-      <input id="s-min-year" placeholder="Год от..." />
-      <input id="s-max-year" placeholder="Год до..." />
-      <button id="btn-search">Найти</button>
+  <main class="content">
+    <div class="tabs">
+      <button data-tab="input">Ввод данных</button>
+      <button data-tab="all">Вывод всех</button>
+      <button data-tab="search">Поиск</button>
+      <button data-tab="lookup">Справочник</button>
     </div>
-    <table id="grid-search"></table>
-  </section>
+    <section id="tab-input" class="panel active">
+      <div class="row"><label>Модель: <input id="in-model" /></label></div>
+      <div class="row"><label>Бренд: <select id="in-brand"></select></label></div>
+      <div class="row"><label>Тип: <select id="in-type"></select></label></div>
+      <div class="row"><label>Состояние: <select id="in-status"></select></label></div>
+      <div class="row"><label>Место размещения: <select id="in-location"></select></label></div>
+      <div class="row"><label>Цена: <input id="in-price" /></label></div>
+      <div class="row"><label>Год выпуска: <input id="in-year" /></label></div>
+      <button id="btn-add">Добавить принтер</button>
+    </section>
+    <section id="tab-all" class="panel">
+      <button id="btn-delete-printer">Удалить выбранный</button>
+      <table id="grid-all"></table>
+    </section>
+    <section id="tab-search" class="panel">
+      <div class="row">
+        <input id="s-model" placeholder="Модель..." />
+        <input id="s-brand" placeholder="Бренд..." />
+        <input id="s-type" placeholder="Тип..." />
+        <input id="s-status" placeholder="Состояние..." />
+        <input id="s-location" placeholder="Размещение..." />
+        <input id="s-min-price" placeholder="Цена от..." />
+        <input id="s-max-price" placeholder="Цена до..." />
+        <input id="s-min-year" placeholder="Год от..." />
+        <input id="s-max-year" placeholder="Год до..." />
+        <button id="btn-search">Найти</button>
+      </div>
+      <table id="grid-search"></table>
+    </section>
+    <section id="tab-lookup" class="panel">
+      <div class="row">
+        <label><input type="radio" name="lookup" value="brands" checked /> Бренд</label>
+        <label><input type="radio" name="lookup" value="printer_types" /> Тип</label>
+        <label><input type="radio" name="lookup" value="statuses" /> Состояние</label>
+        <label><input type="radio" name="lookup" value="locations" /> Место размещения</label>
+      </div>
+      <div class="row">
+        <input id="lookup-new" placeholder="Новое значение..." />
+        <button id="btn-lookup-add">Добавить</button>
+        <button id="btn-lookup-del">Удалить выбранную запись</button>
+      </div>
+      <table id="grid-lookup"></table>
+    </section>
+  </main>
 
-  <section id="tab-lookup" class="panel">
-    <div class="row">
-      <label><input type="radio" name="lookup" value="brands" checked /> Бренд</label>
-      <label><input type="radio" name="lookup" value="printer_types" /> Тип</label>
-      <label><input type="radio" name="lookup" value="statuses" /> Состояние</label>
-      <label><input type="radio" name="lookup" value="locations" /> Место размещения</label>
+  <footer class="site-footer">
+    <div class="contacts">
+      <span>Телефон: </span>
+      <span>Email: </span>
+      <span>Адрес / кабинет: </span>
     </div>
-    <div class="row">
-      <input id="lookup-new" placeholder="Новое значение..." />
-      <button id="btn-lookup-add">Добавить</button>
-      <button id="btn-lookup-del">Удалить выбранную запись</button>
-    </div>
-    <table id="grid-lookup"></table>
-  </section>
+  </footer>
 
   <script src="app.js"></script>
 </body>

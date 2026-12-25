@@ -154,15 +154,3 @@ document.getElementById("btn-search").onclick = runSearch;
   await runSearch();
   await refreshLookup();
 })();
-// --- Tabs switching ---
-document.querySelectorAll(".tab-btn[data-tab]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const target = btn.dataset.tab;
-    document.querySelectorAll(".tab-btn[data-tab]").forEach((b) => {
-      b.classList.toggle("active", b === btn);
-    });
-    document.querySelectorAll("[data-panel]").forEach((panel) => {
-      panel.classList.toggle("hidden", panel.dataset.panel !== target);
-    });
-  });
-});

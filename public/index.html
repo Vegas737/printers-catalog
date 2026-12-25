@@ -4,19 +4,96 @@
   <meta charset="utf-8" />
   <title>Каталог принтеров (PostgreSQL)</title>
   <style>
-    body { font-family: system-ui, sans-serif; margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
-    site-header, header.site-header { background: #1f2937; color: #fff; padding: 14px 20px; border-bottom: 1px solid #111827; }
-    header.site-header h1 { margin: 0; font-size: 1.35rem; font-weight: 600; }
-    main.content { flex: 1; padding: 20px; }
-    .tabs button { padding: 8px 14px; margin-right: 6px; cursor: pointer; }
-    .panel { display: none; margin-top: 16px; }
-    .panel.active { display: block; }
-    table { border-collapse: collapse; width: 100%; margin-top: 12px; }
-    th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; }
-    tr.selected { background: #dceeff; }
-    .row { margin: 8px 0; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    footer.site-footer { background: #f3f4f6; color: #374151; padding: 14px 20px; border-top: 1px solid #d1d5db; font-size: 0.9rem; }
-    footer.site-footer .contacts { display: flex; gap: 18px; flex-wrap: wrap; }
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header.site-header,
+    footer.site-footer {
+      background: #1f2937;
+      color: #fff;
+      padding: 14px 20px;
+      text-align: center;
+    }
+    header.site-header {
+      border-bottom: 1px solid #111827;
+    }
+    header.site-header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 600;
+    }
+    main.content {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .tabs button {
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+    .panel {
+      display: none;
+      margin-top: 20px;
+      width: 100%;
+    }
+    .panel.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #tab-input.panel.active {
+      max-width: 440px;
+      align-items: stretch;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 12px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    tr.selected {
+      background: #dceeff;
+    }
+    .row {
+      margin: 8px 0;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+    }
+    #tab-input .row {
+      justify-content: space-between;
+    }
+    #btn-add {
+      margin-top: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+    footer.site-footer {
+      border-top: 1px solid #111827;
+      min-height: 24px;
+    }
   </style>
 </head>
 <body>
@@ -76,13 +153,7 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="contacts">
-      <span>Телефон: </span>
-      <span>Email: </span>
-      <span>Адрес / кабинет: </span>
-    </div>
-  </footer>
+  <footer class="site-footer"></footer>
 
   <script src="app.js"></script>
 </body>

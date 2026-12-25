@@ -1,0 +1,56 @@
+name: CI/CD - Test and Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout кода
+        uses: actions/checkout@v7
+
+      - name: Установка Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Проверка синтаксиса server.js и app.js
+        run: |
+          node --check server.js
+          node --check public/app.js
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout кода
+        uses: actions/checkout@v7
+
+      - name: Настройка GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Сборка артефакта из папки public
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "public"
+
+      - name: Развертывание на GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

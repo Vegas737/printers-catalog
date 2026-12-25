@@ -35,7 +35,7 @@ function renderPrintersTable(tableEl, rows, onSelect) {
 }
 
 async function fillSelect(id, key) {
-  const res = await fetch(`/api/lookups/${key}`);
+  const res = await fetch(`https://printers-catalog.onrender.com/api/lookups/${key}`);
   const items = await res.json();
   const sel = document.getElementById(id);
   const prev = sel.value;
@@ -54,7 +54,7 @@ async function reloadCombos() {
 
 async function refreshAll() {
   selectedPrinterId = null;
-  const rows = await (await fetch("/api/printers")).json();
+  const rows = await (await fetch("https://printers-catalog.onrender.com/api/printers")).json();
   renderPrintersTable(document.getElementById("grid-all"), rows, (id) => (selectedPrinterId = id));
 }
 
@@ -65,7 +65,7 @@ async function runSearch() {
     minPrice: s("s-min-price"), maxPrice: s("s-max-price"),
     minYear: s("s-min-year"), maxYear: s("s-max-year"),
   });
-  const res = await fetch(`/api/printers?${params}`);
+  const res = await fetch(`https://printers-catalog.onrender.com/api/printers?${params}`);
   const data = await res.json();
   if (!res.ok) return alert(data.error || "Ошибка поиска");
   renderPrintersTable(document.getElementById("grid-search"), data);
@@ -79,7 +79,7 @@ document.getElementById("btn-add").onclick = async () => {
     status: s("in-status"), location: s("in-location"),
     price: s("in-price"), year: s("in-year"),
   };
-  const res = await fetch("/api/printers", {
+  const res = await fetch("https://printers-catalog.onrender.com/api/printers", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
@@ -95,7 +95,7 @@ document.getElementById("btn-add").onclick = async () => {
 document.getElementById("btn-delete-printer").onclick = async () => {
   if (!selectedPrinterId) return alert("Выберите принтер в таблице.");
   if (!confirm("Удалить принтер?")) return;
-  const res = await fetch(`/api/printers/${selectedPrinterId}`, { method: "DELETE" });
+  const res = await fetch(`https://printers-catalog.onrender.com/api/printers/${selectedPrinterId}`, { method: "DELETE" });
   const data = await res.json();
   if (data.deleted) {
     await refreshAll();
@@ -106,7 +106,7 @@ document.getElementById("btn-delete-printer").onclick = async () => {
 
 async function refreshLookup() {
   selectedLookupId = null;
-  const rows = await (await fetch(`/api/lookups/${getLookupKey()}`)).json();
+  const rows = await (await fetch(`https://printers-catalog.onrender.com/api/lookups/${getLookupKey()}`)).json();
   const tbl = document.getElementById("grid-lookup");
   tbl.innerHTML = `<thead><tr><th>ID</th><th>Значение</th></tr></thead><tbody></tbody>`;
   const tbody = tbl.querySelector("tbody");
@@ -125,7 +125,7 @@ async function refreshLookup() {
 document.querySelectorAll('input[name="lookup"]').forEach((r) => (r.onchange = refreshLookup));
 
 document.getElementById("btn-lookup-add").onclick = async () => {
-  const res = await fetch(`/api/lookups/${getLookupKey()}`, {
+  const res = await fetch(`https://printers-catalog.onrender.com/api/lookups/${getLookupKey()}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ name: s("lookup-new") }),
@@ -140,7 +140,7 @@ document.getElementById("btn-lookup-add").onclick = async () => {
 
 document.getElementById("btn-lookup-del").onclick = async () => {
   if (!selectedLookupId) return alert("Выберите запись в таблице справочника.");
-  const res = await fetch(`/api/lookups/${getLookupKey()}/${selectedLookupId}`, { method: "DELETE" });
+  const res = await fetch(`https://printers-catalog.onrender.com/api/lookups/${getLookupKey()}/${selectedLookupId}`, { method: "DELETE" });
   const data = await res.json();
   alert(data.message);
   if (data.deleted) await refreshLookup();

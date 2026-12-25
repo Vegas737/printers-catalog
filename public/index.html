@@ -1,43 +1,82 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Каталог принтеров (PostgreSQL)</title>
+  <title>Каталог принтеров</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-<div class="container">
   <header class="topbar">
     <div class="brand">
       <span class="brand-badge">PRN</span>
       <div>
         <h1>Каталог принтеров</h1>
-        <p class="muted">PostgreSQL  GitHub Pages + Render</p>
+        <p class="muted">Учёт устройств, справочники и поиск</p>
       </div>
     </div>
   </header>
 
-  <div class="tabs">     <button data-tab="input">╨Т╨▓╨╛╨┤ ╨┤╨░╨╜╨╜╤Л╤Е</button>     <button data-tab="all">╨Т╤Л╨▓╨╛╨┤ ╨▓╤Б╨╡╤Е</button>     <button data-tab="search">╨Я╨╛╨╕╤Б╨║</button>     <button data-tab="lookup">╨б╨┐╤А╨░╨▓╨╛╤З╨╜╨╕╨║</button>   </div>    <section id="tab-input" class="panel active">     <div class="row"><label>╨Ь╨╛╨┤╨╡╨╗╤М: <input id="in-model" /></label></div>     <div class="row"><label>╨С╤А╨╡╨╜╨┤: <select id="in-brand"></select></label></div>     <div class="row"><label>╨в╨╕╨┐: <select id="in-type"></select></label></div>     <div class="row"><label>╨б╨╛╤Б╤В╨╛╤П╨╜╨╕╨╡: <select id="in-status"></select></label></div>     <div class="row"><label>╨Ь╨╡╤Б╤В╨╛ ╤А╨░╨╖╨╝╨╡╤Й╨╡╨╜╨╕╤П: <select id="in-location"></select></label></div>     <div class="row"><label>╨ж╨╡╨╜╨░: <input id="in-price" /></label></div>     <div class="row"><label>╨У╨╛╨┤ ╨▓╤Л╨┐╤Г╤Б╨║╨░: <input id="in-year" /></label></div>     <button id="btn-add">╨Ф╨╛╨▒╨░╨▓╨╕╤В╤М ╨┐╤А╨╕╨╜╤В╨╡╤А</button>   </section>    <section id="tab-all" class="panel">     <button id="btn-delete-printer">╨г╨┤╨░╨╗╨╕╤В╤М ╨▓╤Л╨▒╤А╨░╨╜╨╜╤Л╨╣</button>     <table id="grid-all"></table>   </section>    <section id="tab-search" class="panel">     <div class="row">       <input id="s-model" placeholder="╨Ь╨╛╨┤╨╡╨╗╤М..." />       <input id="s-brand" placeholder="╨С╤А╨╡╨╜╨┤..." />       <input id="s-type" placeholder="╨в╨╕╨┐..." />       <input id="s-status" placeholder="╨б╨╛╤Б╤В╨╛╤П╨╜╨╕╨╡..." />       <input id="s-location" placeholder="╨а╨░╨╖╨╝╨╡╤Й╨╡╨╜╨╕╨╡..." />       <input id="s-min-price" placeholder="╨ж╨╡╨╜╨░ ╨╛╤В..." />       <input id="s-max-price" placeholder="╨ж╨╡╨╜╨░ ╨┤╨╛..." />       <input id="s-min-year" placeholder="╨У╨╛╨┤ ╨╛╤В..." />       <input id="s-max-year" placeholder="╨У╨╛╨┤ ╨┤╨╛..." />       <button id="btn-search">╨Э╨░╨╣╤В╨╕</button>     </div>     <table id="grid-search"></table>   </section>    <section id="tab-lookup" class="panel">     <div class="row">       <label><input type="radio" name="lookup" value="brands" checked /> ╨С╤А╨╡╨╜╨┤</label>       <label><input type="radio" name="lookup" value="printer_types" /> ╨в╨╕╨┐</label>       <label><input type="radio" name="lookup" value="statuses" /> ╨б╨╛╤Б╤В╨╛╤П╨╜╨╕╨╡</label>       <label><input type="radio" name="lookup" value="locations" /> ╨Ь╨╡╤Б╤В╨╛ ╤А╨░╨╖╨╝╨╡╤Й╨╡╨╜╨╕╤П</label>     </div>     <div class="row">       <input id="lookup-new" placeholder="╨Э╨╛╨▓╨╛╨╡ ╨╖╨╜╨░╤З╨╡╨╜╨╕╨╡..." />       <button id="btn-lookup-add">╨Ф╨╛╨▒╨░╨▓╨╕╤В╤М</button>       <button id="btn-lookup-del">╨г╨┤╨░╨╗╨╕╤В╤М ╨▓╤Л╨▒╤А╨░╨╜╨╜╤Г╤О ╨╖╨░╨┐╨╕╤Б╤М</button>     </div>     <table id="grid-lookup"></table>   </section>    <script src="app.js"></script> 
-  <section id="tab-auth" class="panel">
-    <div class="auth-card">
-      <h2>Авторизация</h2>
-      <p class="muted">Вкладка входа (без подключения серверной логики).</p>
-      <form onsubmit="return false;" class="auth-card">
-        <label class="auth-field">
-          <span>Логин</span>
-          <input type="text" name="username" autocomplete="username" placeholder="Введите логин" />
-        </label>
-        <label class="auth-field">
-          <span>Пароль</span>
-          <input type="password" name="password" autocomplete="current-password" placeholder="Введите пароль" />
-        </label>
-        <button type="submit" class="primary">Войти</button>
-        <p class="auth-note">Заглушка интерфейса  запросы не отправляются.</p>
-      </form>
-    </div>
-  </section>
-</div>
+  <main class="container">
+    <section class="kpi-grid">
+      <article class="card kpi">
+        <span class="muted">Всего принтеров</span>
+        <strong id="kpiTotal">0</strong>
+      </article>
+      <article class="card kpi">
+        <span class="muted">Активных</span>
+        <strong id="kpiActive">0</strong>
+      </article>
+      <article class="card kpi">
+        <span class="muted">Статус API</span>
+        <strong id="kpiApi">...</strong>
+      </article>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Разделы">
+      <button class="tab-btn active" type="button" role="tab" data-tab="catalog">Каталог</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="dictionaries">Справочники</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="auth">Авторизация</button>
+    </nav>
+
+    <section class="card" data-panel="catalog">
+      <div class="toolbar">
+        <input id="searchInput" class="input" type="search" placeholder="Поиск по модели, инв. номеру, кабинету..." />
+        <select id="statusFilter" class="input select">
+          <option value="">Все статусы</option>
+          <option value="active">Активен</option>
+          <option value="repair">В ремонте</option>
+          <option value="archived">Списан</option>
+        </select>
+        <button id="addPrinterBtn" class="btn btn-primary" type="button">+ Добавить</button>
+      </div>
+      <div id="appRoot"></div>
+    </section>
+
+    <section class="card hidden" data-panel="dictionaries">
+      <div id="dictionariesRoot"><p class="muted">Раздел справочников.</p></div>
+    </section>
+
+    <section class="card hidden" data-panel="auth">
+      <div class="auth-tab-card">
+        <h2>Вход в систему</h2>
+        <p class="muted">Форма вкладки авторизации (без подключения логики входа).</p>
+        <form id="authTabForm" class="form" onsubmit="return false;">
+          <label class="field">
+            <span>Логин</span>
+            <input class="input" type="text" name="username" autocomplete="username" placeholder="Введите логин" />
+          </label>
+          <label class="field">
+            <span>Пароль</span>
+            <input class="input" type="password" name="password" autocomplete="current-password" placeholder="Введите пароль" />
+          </label>
+          <button class="btn btn-primary" type="submit">Войти</button>
+          <p class="auth-hint">Заглушка интерфейса  запросы на сервер не отправляются.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
   <script src="./app.js"></script>
 </body>
 </html>
